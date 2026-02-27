@@ -1,0 +1,195 @@
+Columns for products: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'product_code',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'product_name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'hsn_code',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sub_text',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'cost_price',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'description',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'nutritional_info',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'best_before',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'shelf_life',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'shelf_life_uom',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'variant_type',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_active',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '1',
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'uomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'saleUomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sizeUomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'barcode',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'manufacture_name',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_organic',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '0',
+    Extra: ''
+  }
+]
+

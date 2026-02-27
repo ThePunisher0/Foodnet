@@ -1,0 +1,293 @@
+<div class="space-y-6">
+  <!-- Header & Search -->
+  <div
+    class="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-zinc-100 gap-4"
+  >
+    <div class="flex-shrink-0">
+      <h2
+        class="text-lg md:text-xl font-black text-zinc-900 border-l-4 border-orange-500 pl-3 italic tracking-tight capitalize"
+      >
+        Products
+      </h2>
+    </div>
+
+    <div class="relative w-full sm:max-w-xs group">
+      <div
+        class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none group-focus-within:text-orange-500 transition-colors"
+      >
+        <lucide-icon
+          [img]="SearchIcon"
+          class="h-4 w-4 text-zinc-400"
+        ></lucide-icon>
+      </div>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        class="block w-full pl-10 pr-10 py-2.5 sm:py-2 border border-zinc-200 rounded-xl leading-5 bg-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 sm:text-sm transition-all duration-200"
+        placeholder="Search products..."
+      />
+
+      <button
+        *ngIf="searchTerm"
+        (click)="clearSearch()"
+        class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-red-500 focus:outline-none transition-colors"
+      >
+        <lucide-icon [img]="XIcon" class="size-4"></lucide-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div
+    *ngIf="loading"
+    class="flex justify-center items-center h-64 bg-white rounded-2xl shadow-sm border border-zinc-100"
+  >
+    <div
+      class="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"
+    ></div>
+  </div>
+
+  <!-- Table -->
+  <div
+    *ngIf="!loading && products.length > 0"
+    class="bg-white rounded-2xl shadow-sm border border-zinc-100 overflow-hidden"
+  >
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-zinc-100">
+        <thead class="bg-zinc-900">
+          <tr>
+            <th
+              scope="col"
+              class="px-2 sm:px-6 py-3.5 text-left text-[9px] sm:text-xs font-bold text-zinc-400 capitalize tracking-widest w-16"
+            >
+              Image
+            </th>
+            <th
+              scope="col"
+              class="px-2 sm:px-6 py-3.5 text-left text-[9px] sm:text-xs font-bold text-zinc-400 capitalize tracking-widest"
+            >
+              Product
+            </th>
+            <th
+              scope="col"
+              class="px-2 sm:px-6 py-3.5 text-center text-[8px] sm:text-xs font-bold text-zinc-400 capitalize tracking-widest leading-tight"
+            >
+              <button
+                (click)="toggleVariantSort()"
+                class="inline-flex items-center gap-1 hover:text-orange-500 transition-colors group mx-auto"
+              >
+                Variant Type
+                <lucide-icon
+                  [img]="
+                    variantSortDir === 'asc'
+                      ? ArrowUpIcon
+                      : variantSortDir === 'desc'
+                        ? ArrowDownIcon
+                        : ArrowUpDownIcon
+                  "
+                  class="h-3.5 w-3.5 transition-colors"
+                  [class.text-orange-500]="variantSortDir !== 'none'"
+                  [class.text-zinc-500]="variantSortDir === 'none'"
+                >
+                </lucide-icon>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="px-1 sm:px-6 py-3.5 text-center text-[8px] sm:text-xs font-bold text-zinc-400 capitalize tracking-widest w-12 sm:w-auto"
+            >
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-zinc-100">
+          <tr
+            *ngFor="let product of paginatedProducts"
+            class="hover:bg-orange-50/50 transition-colors"
+          >
+            <td class="px-2 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+              <div
+                class="h-10 w-10 sm:h-12 sm:w-12 rounded-lg overflow-hidden border border-zinc-200 bg-zinc-50 flex items-center justify-center flex-shrink-0"
+              >
+                <img
+                  *ngIf="product.document_url && !product['imageError']"
+                  [src]="product.document_url"
+                  (error)="product['imageError'] = true"
+                  alt="Product Image"
+                  class="w-full h-full object-cover"
+                />
+                <img
+                  *ngIf="!product.document_url || product['imageError']"
+                  [src]="
+                    'https://ui-avatars.com/api/?name=' +
+                    product.productname +
+                    '&background=f97316&color=fff&size=200&bold=true'
+                  "
+                  alt="Product Placeholder"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </td>
+            <td
+              class="px-2 sm:px-6 py-3 sm:py-4 whitespace-nowrap overflow-hidden text-ellipsis max-w-[140px] sm:max-w-none hover:whitespace-normal"
+            >
+              <div class="text-[11px] sm:text-sm font-bold text-zinc-800">
+                {{ product.productname }}
+              </div>
+              <div
+                class="text-[9px] sm:text-[10px] text-zinc-400 mt-0.5 font-mono"
+              >
+                ID #{{ product.productid }}
+              </div>
+            </td>
+            <td class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-center">
+              <ng-container
+                *ngIf="
+                  product.varianttype &&
+                  product.varianttype.toLowerCase() === 'sizevariant'
+                "
+              >
+                <span
+                  class="inline-flex items-center justify-center text-green-500"
+                  title="Size Variant"
+                >
+                  <lucide-icon [img]="CheckIcon" class="h-5 w-5"></lucide-icon>
+                </span>
+              </ng-container>
+            </td>
+            <td
+              class="px-2 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-center text-xs sm:text-sm font-medium"
+            >
+              <button
+                (click)="editProduct(product)"
+                class="text-orange-600 hover:text-orange-800 font-bold flex items-center justify-center w-full transition-colors"
+                title="Edit Product"
+              >
+                <lucide-icon
+                  [img]="Edit2Icon"
+                  class="flex justify-center items-center h-3 w-3 sm:h-4 sm:w-4 sm:mr-1 block"
+                ></lucide-icon>
+                <!-- <span class="text-[9px] sm:text-sm ml-0.5 sm:ml-0">Edit</span> -->
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination controls -->
+    <div
+      *ngIf="totalPages > 1"
+      class="bg-white px-4 py-3 border-t border-zinc-100 sm:px-6 flex items-center justify-between"
+    >
+      <div
+        class="flex-1 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <div class="w-full text-center sm:text-left sm:w-auto">
+          <p class="text-sm text-zinc-500">
+            Showing
+            <span class="font-bold text-zinc-900">{{
+              (currentPage - 1) * pageSize + 1
+            }}</span>
+            to
+            <span class="font-bold text-zinc-900">{{
+              Math.min(currentPage * pageSize, products.length)
+            }}</span>
+            of
+            <span class="font-bold text-zinc-900">{{ products.length }}</span>
+            results
+          </p>
+        </div>
+        <div>
+          <nav
+            class="relative z-0 inline-flex rounded-xl shadow-sm -space-x-px overflow-hidden"
+            aria-label="Pagination"
+          >
+            <button
+              (click)="goToPage(1)"
+              [disabled]="currentPage === 1"
+              class="relative inline-flex items-center px-2 py-2 border border-zinc-200 bg-white text-sm font-medium text-zinc-500 hover:bg-zinc-50 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+              title="First Page"
+            >
+              <span class="sr-only">First</span>
+              <lucide-icon
+                [img]="ChevronsLeftIcon"
+                class="h-5 w-5"
+              ></lucide-icon>
+            </button>
+            <button
+              (click)="prevPage()"
+              [disabled]="currentPage === 1"
+              class="relative inline-flex items-center px-2 py-2 border border-zinc-200 bg-white text-sm font-medium text-zinc-500 hover:bg-zinc-50 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+              title="Previous Page"
+            >
+              <span class="sr-only">Previous</span>
+              <lucide-icon
+                [img]="ChevronLeftIcon"
+                class="h-5 w-5"
+              ></lucide-icon>
+            </button>
+            <ng-container *ngFor="let page of getVisiblePages()">
+              <button
+                (click)="goToPage(page)"
+                [class.z-10]="currentPage === page"
+                [class.bg-orange-500]="currentPage === page"
+                [class.border-orange-500]="currentPage === page"
+                [class.text-white]="currentPage === page"
+                [class.bg-white]="currentPage !== page"
+                [class.border-zinc-200]="currentPage !== page"
+                [class.text-zinc-500]="currentPage !== page"
+                [class.hover:bg-zinc-50]="currentPage !== page"
+                class="relative inline-flex items-center px-4 py-2 border text-sm font-bold"
+              >
+                {{ page }}
+              </button>
+            </ng-container>
+            <button
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages"
+              class="relative inline-flex items-center px-2 py-2 border border-zinc-200 bg-white text-sm font-medium text-zinc-500 hover:bg-zinc-50 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+              title="Next Page"
+            >
+              <span class="sr-only">Next</span>
+              <lucide-icon
+                [img]="ChevronRightIcon"
+                class="h-5 w-5"
+              ></lucide-icon>
+            </button>
+            <button
+              (click)="goToPage(totalPages)"
+              [disabled]="currentPage === totalPages"
+              class="relative inline-flex items-center px-2 py-2 border border-zinc-200 bg-white text-sm font-medium text-zinc-500 hover:bg-zinc-50 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed"
+              title="Last Page"
+            >
+              <span class="sr-only">Last</span>
+              <lucide-icon
+                [img]="ChevronsRightIcon"
+                class="h-5 w-5"
+              ></lucide-icon>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="!loading && products.length === 0"
+    class="bg-white rounded-2xl shadow-sm border border-zinc-100 p-12 text-center"
+  >
+    <div
+      class="mx-auto flex items-center justify-center h-12 w-12 rounded-xl bg-orange-100 mb-4"
+    >
+      <i data-lucide="package-x" class="h-6 w-6 text-orange-600"></i>
+    </div>
+    <h3 class="text-lg font-black text-zinc-900">No products found</h3>
+    <p class="mt-1 text-sm text-zinc-500">
+      Try adjusting your search or contact support if you believe this is an
+      error.
+    </p>
+  </div>
+</div>

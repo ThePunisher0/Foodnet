@@ -1,0 +1,119 @@
+[
+  {
+    "id": 595,
+    "productId": 604,
+    "sizevariants": [
+      {
+        "Id": 1,
+        "baseUOM": "gm",
+        "saleQty": "500",
+        "taxRate": "0.05",
+        "salePrice": "275",
+        "saleUomId": 1,
+        "sizeUomId": 2,
+        "cost_price": "",
+        "sellingUOM": "kg",
+        "productPrice": "261.905",
+        "min_order_qty": "1",
+        "productDisplayName": "Kalakand Heart shape"
+      },
+      {
+        "Id": 2,
+        "baseUOM": "gm",
+        "saleQty": "1",
+        "taxRate": "0.05",
+        "salePrice": "550",
+        "saleUomId": 1,
+        "sizeUomId": 2,
+        "cost_price": "",
+        "sellingUOM": "kg",
+        "productPrice": "523.810",
+        "min_order_qty": "1",
+        "productDisplayName": "Kalakand Heart shape"
+      }
+    ],
+    "product_base_rate": "261.91",
+    "product_mrp": "275.00",
+    "sizeUomId": 2,
+    "saleUomId": 1,
+    "min_order_qty": "1.000"
+  },
+  {
+    "id": 596,
+    "productId": 605,
+    "sizevariants": [
+      {
+        "Id": 1,
+        "baseUOM": "gm",
+        "saleQty": "250",
+        "taxRate": "0.05",
+        "salePrice": "126",
+        "saleUomId": 4,
+        "sizeUomId": 2,
+        "cost_price": "",
+        "sellingUOM": "pk",
+        "productPrice": "120",
+        "min_order_qty": "1",
+        "productDisplayName": "Undhyu"
+      },
+      {
+        "Id": 2,
+        "baseUOM": "gm",
+        "saleQty": "500",
+        "taxRate": "0.05",
+        "salePrice": "252",
+        "saleUomId": 4,
+        "sizeUomId": 2,
+        "cost_price": "",
+        "sellingUOM": "pk",
+        "productPrice": "240",
+        "min_order_qty": "1",
+        "productDisplayName": "Undhyu"
+      }
+    ],
+    "product_base_rate": "120.00",
+    "product_mrp": "126.00",
+    "sizeUomId": 2,
+    "saleUomId": 4,
+    "min_order_qty": "1.000"
+  },
+  {
+    "id": 604,
+    "productId": 622,
+    "sizevariants": [
+      {
+        "Id": 1,
+        "baseUOM": "gm",
+        "saleQty": "500",
+        "taxRate": "0.05",
+        "salePrice": "861",
+        "saleUomId": 4,
+        "sizeUomId": 2,
+        "cost_price": "",
+        "sellingUOM": "pk",
+        "productPrice": "820.000",
+        "min_order_qty": "1",
+        "productDisplayName": "Super Square"
+      },
+      {
+        "Id": 2,
+        "baseUOM": "kg",
+        "saleQty": "1",
+        "taxRate": "0.05",
+        "salePrice": "1722",
+        "saleUomId": 4,
+        "sizeUomId": 1,
+        "cost_price": "",
+        "sellingUOM": "pk",
+        "productPrice": "1640.000",
+        "min_order_qty": "1",
+        "productDisplayName": "Super Square"
+      }
+    ],
+    "product_base_rate": "820.00",
+    "product_mrp": "861.00",
+    "sizeUomId": 2,
+    "saleUomId": 4,
+    "min_order_qty": "1.000"
+  }
+]

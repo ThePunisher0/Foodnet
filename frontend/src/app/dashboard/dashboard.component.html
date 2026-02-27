@@ -1,0 +1,173 @@
+<div class="flex h-screen bg-gray-100 overflow-hidden">
+  <!-- Backdrop for mobile -->
+  <div
+    *ngIf="isMobileMenuOpen"
+    class="fixed inset-0 bg-black/50 z-20 md:hidden transition-opacity"
+    (click)="closeMobileMenu()"
+  ></div>
+
+  <!-- Sidebar -->
+  <aside
+    class="sidebar bg-zinc-950 text-white flex flex-col justify-between fixed inset-y-0 left-0 z-30 transform md:relative md:translate-x-0 transition-all duration-300 ease-in-out border-r border-white/5"
+    [class.w-64]="!isSidebarCollapsed"
+    [class.w-20]="isSidebarCollapsed"
+    [class.translate-x-0]="isMobileMenuOpen"
+    [class.-translate-x-full]="!isMobileMenuOpen"
+  >
+    <div>
+      <div
+        class="h-16 flex items-center border-b border-white/5 overflow-hidden whitespace-nowrap transition-all duration-300"
+        [class.px-6]="!isSidebarCollapsed"
+      >
+        <div
+          class="h-8 w-8 rounded-lg flex items-center justify-center shadow-lg flex-shrink-0 overflow-hidden"
+        >
+          <img
+            src="images/images/seller_transparent.png"
+            alt="FoodNet Logo"
+            class="h-full w-full object-contain"
+          />
+        </div>
+        <span
+          class="font-black text-xl tracking-tighter capitalize italic ml-3 transition-opacity duration-300"
+          [class.opacity-0]="isSidebarCollapsed"
+        >
+          Food<span class="text-orange-500">Net</span>
+        </span>
+      </div>
+
+      <nav
+        class="mt-6 flex-1 overflow-y-auto transition-all duration-300 scrollbar-hide px-3"
+      >
+        <div class="space-y-2">
+          <a
+            routerLink="/dashboard/products"
+            routerLinkActive="bg-orange-600 shadow-[0_10px_20px_-5px_rgba(249,115,22,0.4)]"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link flex items-center py-3.5 rounded-xl text-sm font-bold tracking-wide capitalize hover:bg-white/5 transition-all group overflow-hidden whitespace-nowrap"
+            [class.px-4]="!isSidebarCollapsed"
+            [class.justify-center]="isSidebarCollapsed"
+            [title]="isSidebarCollapsed ? 'Products' : ''"
+            (click)="closeMobileMenu()"
+          >
+            <lucide-icon
+              [img]="PackageIcon"
+              class="h-5 w-5 flex-shrink-0"
+              [class.mr-3]="!isSidebarCollapsed"
+              [class.text-orange-500]="true"
+            ></lucide-icon>
+            <span
+              class="transition-opacity duration-300"
+              [class.opacity-0]="isSidebarCollapsed"
+            >
+              Products
+            </span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-white/5 transition-all duration-300">
+      <div
+        class="flex items-center text-zinc-400 text-xs font-bold capitalize tracking-widest mb-4 transition-all duration-300"
+        [class.px-2]="!isSidebarCollapsed"
+        [class.justify-center]="isSidebarCollapsed"
+      >
+        <lucide-icon
+          [img]="UserIcon"
+          class="h-4 w-4 flex-shrink-0"
+          [class.mr-3]="!isSidebarCollapsed"
+        ></lucide-icon>
+        <span
+          class="transition-opacity duration-300"
+          [class.opacity-0]="isSidebarCollapsed"
+        >
+          {{ currentUser?.firstname || "Admin" }}
+        </span>
+      </div>
+      <button
+        (click)="logout()"
+        class="flex items-center w-full py-3 bg-white/5 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 rounded-xl text-xs font-bold capitalize tracking-widest transition-all border border-white/5 shadow-sm overflow-hidden whitespace-nowrap"
+        [class.px-4]="!isSidebarCollapsed"
+        [class.justify-center]="isSidebarCollapsed"
+        [title]="isSidebarCollapsed ? 'Logout' : ''"
+      >
+        <lucide-icon
+          [img]="LogOutIcon"
+          class="h-4 w-4 flex-shrink-0"
+          [class.mr-3]="!isSidebarCollapsed"
+        ></lucide-icon>
+        <span
+          class="transition-opacity duration-300"
+          [class.opacity-0]="isSidebarCollapsed"
+        >
+          Logout
+        </span>
+      </button>
+    </div>
+
+    <!-- Collapse toggle for Desktop -->
+    <button
+      (click)="toggleSidebar()"
+      class="hidden md:flex absolute -right-3 top-20 h-6 w-6 bg-zinc-900 rounded-full border border-white/10 text-orange-500 items-center justify-center shadow-2xl hover:bg-zinc-800 transition-all z-40"
+    >
+      <lucide-icon
+        [img]="isSidebarCollapsed ? ChevronRightIcon : ChevronLeftIcon"
+        class="h-3.5 w-3.5"
+      ></lucide-icon>
+    </button>
+  </aside>
+
+  <!-- Main content area -->
+  <div class="flex-1 flex flex-col h-screen min-w-0 overflow-hidden">
+    <!-- Unified header -->
+    <header
+      class="h-16 bg-white flex items-center justify-between px-4 md:px-8 border-b border-zinc-200 z-10 flex-shrink-0"
+    >
+      <div class="flex items-center gap-4">
+        <!-- Hamburger for mobile -->
+        <button
+          (click)="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-xl hover:bg-zinc-100 text-zinc-600 transition-colors"
+        >
+          <lucide-icon
+            [img]="isMobileMenuOpen ? XIcon : MenuIcon"
+            class="h-6 w-6"
+          ></lucide-icon>
+        </button>
+        <h1
+          class="text-lg md:text-xl font-black text-zinc-900 tracking-tight italic capitalize"
+        >
+          <span class="text-orange-500 mr-1">/</span>Dashboard
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex flex-col items-end text-right">
+          <span
+            class="text-sm font-black text-zinc-900 capitalize tracking-tighter"
+            >{{ currentUser?.firstname || "Admin" }}</span
+          >
+          <span
+            class="text-[10px] font-bold text-zinc-400 capitalize tracking-widest"
+            >Administrator</span
+          >
+        </div>
+        <div
+          class="h-10 w-10 rounded-xl bg-zinc-900 flex items-center justify-center border-2 border-white shadow-xl overflow-hidden group hover:scale-105 transition-all cursor-pointer"
+        >
+          <span class="text-white font-black text-xs">
+            {{ (currentUser?.firstname?.[0] || "A").toUpperCase() }}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable content -->
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50/50">
+      <div class="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

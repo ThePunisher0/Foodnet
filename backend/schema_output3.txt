@@ -1,0 +1,12 @@
+--- PRODCTLGPRODS ---
+id, start_date, through_date, is_active, barcode, size, sizevariants, product_base_rate, product_tax_rate, product_mrp, price_calc_routine, is_product_instock, createdBy, updatedBy, createdAt, updatedAt, tenantId, productId, productcatalogId, sizeUomId, saleUomId, min_order_qty, deliveryTime
+
+--- PRODUCTCATALOGS ---
+id, catalog_name, createdBy, updatedBy, createdAt, updatedAt, tenantId, storeId
+
+--- SIZEVARIANTS ---
+id, size, size_uom, barcode, product_base_rate, product_tax_rate, product_mrp, price_calc_routine, inventory, start_date, through_date, is_active, createdBy, updatedBy, createdAt, updatedAt, tenantId, variantproductId
+
+--- UOMS ---
+id, unit_name, unit, createdBy, updatedBy, createdAt, updatedAt, tenantId
+

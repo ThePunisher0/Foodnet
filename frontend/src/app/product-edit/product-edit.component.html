@@ -1,0 +1,919 @@
+<div class="min-h-screen bg-gray-50 py-6 px-4 sm:px-6 lg:px-8">
+  <!-- Back -->
+  <div class="max-w-4xl mx-auto mb-5">
+    <button
+      (click)="cancel()"
+      class="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-orange-600 transition-colors group"
+    >
+      <lucide-icon
+        [img]="ArrowLeftIcon"
+        class="h-4 w-4 group-hover:-translate-x-0.5 transition-transform"
+      ></lucide-icon>
+      Back to Products
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div
+    *ngIf="loading"
+    class="max-w-4xl mx-auto flex justify-center items-center h-64 bg-white rounded-2xl shadow-sm border border-gray-100"
+  >
+    <div class="flex flex-col items-center gap-3">
+      <div
+        class="animate-spin rounded-full h-10 w-10 border-2 border-orange-100 border-t-orange-500"
+      ></div>
+      <p class="text-sm text-gray-400">Loading product hierarchy...</p>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div
+    *ngIf="error && !loading"
+    class="max-w-4xl mx-auto bg-red-50 border border-red-200 text-red-700 px-4 py-3.5 rounded-xl text-sm mb-5 flex items-center gap-2"
+  >
+    <lucide-icon
+      [img]="AlertCircleIcon"
+      class="h-4 w-4 flex-shrink-0"
+    ></lucide-icon>
+    {{ error }}
+  </div>
+
+  <div
+    *ngIf="saveSuccess"
+    class="max-w-4xl mx-auto bg-green-50 border border-green-200 text-green-700 px-4 py-3.5 rounded-xl text-sm mb-5 flex items-center gap-2"
+  >
+    <lucide-icon
+      [img]="CheckCircleIcon"
+      class="h-4 w-4 flex-shrink-0"
+    ></lucide-icon>
+    Saved successfully! Redirecting...
+  </div>
+
+  <!-- Validation errors -->
+  <div
+    *ngIf="validationErrors.length > 0 && !loading"
+    class="max-w-4xl mx-auto bg-amber-50 border border-amber-200 text-amber-800 px-4 py-4 rounded-xl text-sm mb-5"
+  >
+    <p class="font-semibold mb-1.5">Fix before saving:</p>
+    <ul class="list-disc list-inside space-y-0.5">
+      <li *ngFor="let e of validationErrors">{{ e }}</li>
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!loading && product" class="max-w-4xl mx-auto space-y-5">
+    <!-- Page heading -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0"
+    >
+      <div>
+        <h1
+          class="text-base md:text-xl font-black text-zinc-900 tracking-tight italic capitalize leading-tight"
+        >
+          <span class="text-orange-500 mr-1">/</span>Edit Product Hierarchy
+        </h1>
+        <p class="text-[11px] sm:text-sm text-gray-500 mt-1">
+          Product → Catalogue → Size Variants
+        </p>
+      </div>
+      <span
+        class="inline-flex w-fit items-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-orange-100 text-orange-700"
+      >
+        {{ hasVariants ? variants.length + " variant(s)" : "Single size" }}
+      </span>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- SECTION A: PRODUCT LEVEL                  -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="bg-white rounded-2xl shadow-sm border border-zinc-100">
+      <div
+        class="flex flex-row items-center justify-between gap-2 sm:gap-3 bg-zinc-900 rounded-t-2xl px-4 py-3 sm:px-8 sm:py-4 w-full"
+      >
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink min-w-0">
+          <div
+            (click)="openImageModal()"
+            class="group relative h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center flex-shrink-0 overflow-hidden cursor-pointer"
+          >
+            <!-- Hover Overlay -->
+            <div class="absolute inset-0 bg-black/50 items-center justify-center hidden group-hover:flex z-10 transition-all">
+              <lucide-icon [img]="Edit2Icon" class="h-4 w-4 text-white"></lucide-icon>
+            </div>
+
+            <!-- Delete Button (Only shows if real image exists and no un-saved temporary upload exists) -->
+            <button
+              *ngIf="product.document_url && !product['imageError'] && !tempImageUrl"
+              (click)="openDeleteDialog($event)"
+              class="absolute top-0 right-0 p-0.5 bg-red-500 hover:bg-red-600 rounded-bl-lg items-center justify-center hidden group-hover:flex z-20 transition-all"
+              title="Remove Image"
+            >
+              <lucide-icon [img]="XIcon" class="h-3 w-3 text-white"></lucide-icon>
+            </button>
+
+            <img
+              *ngIf="product.document_url && !product['imageError']"
+              [src]="product.document_url"
+              (error)="product['imageError'] = true"
+              alt="Product Image"
+              class="w-full h-full object-cover relative z-0"
+            />
+            <img
+              *ngIf="!product.document_url || product['imageError']"
+              [src]="
+                'https://ui-avatars.com/api/?name=' +
+                product.productname +
+                '&background=f97316&color=fff&size=200&bold=true'
+              "
+              alt="Product Placeholder"
+              class="w-full h-full object-cover relative z-0"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              class="text-[8px] sm:text-[10px] text-zinc-400 font-bold capitalize tracking-widest whitespace-nowrap overflow-hidden text-ellipsis max-w-[150px] sm:max-w-none"
+            >
+              Section A · Product Level
+            </p>
+            <input
+              type="text"
+              [(ngModel)]="product.productname"
+              title="Click to edit product name"
+              class="text-[10px] sm:text-sm font-bold text-white leading-tight bg-transparent border-b border-dashed border-white/50 hover:border-white focus:border-white focus:border-solid focus:outline-none focus:bg-white/10 px-1 py-0.5 -ml-1 transition-all w-full max-w-full sm:max-w-xl text-ellipsis overflow-hidden whitespace-nowrap"
+              placeholder="Enter Product Name"
+            />
+          </div>
+        </div>
+        <span
+          class="text-zinc-500 font-mono text-[8px] sm:text-[10px] whitespace-nowrap flex-shrink-0"
+          >ID #{{ product.productid }}</span
+        >
+      </div>
+
+      <div class="px-6 py-6 sm:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Variant type -->
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5"
+              >Variant Type Flag</label
+            >
+            <input
+              type="text"
+              [(ngModel)]="editVariantType"
+              placeholder="e.g. sizevariant"
+              class="field-input"
+            />
+            <p class="hint">
+              Enter <strong>sizevariant</strong> to show a ✓ in the products
+              table.
+            </p>
+          </div>
+
+          <!-- Product Size Value and UMID -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Size Value
+              <span class="text-orange-400 font-normal text-xs"
+                >(synced ↕ catalogue)</span
+              >
+            </label>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              [(ngModel)]="productSize"
+              placeholder="e.g. 250"
+              class="field-input"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Size UOM ID
+              <span class="text-orange-400 font-normal text-xs"
+                >(synced ↕ catalogue)</span
+              >
+            </label>
+            <app-custom-select
+              [(ngModel)]="productSizeUomId"
+              (ngModelChange)="onProductSizeUomChange()"
+              [options]="uomOptions"
+            ></app-custom-select>
+          </div>
+
+          <!-- Product Sale UMID -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Sale UOM ID
+              <span class="text-orange-400 font-normal text-xs"
+                >(synced ↕ catalogue)</span
+              >
+            </label>
+            <app-custom-select
+              [(ngModel)]="productSaleUomId"
+              (ngModelChange)="onProductSaleUomChange()"
+              [options]="uomOptions"
+            ></app-custom-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════ -->
+      <!-- SECTION B: CATALOGUE LEVEL                -->
+      <!-- ══════════════════════════════════════════ -->
+      <div
+        *ngIf="catalogue"
+        class="bg-white rounded-2xl shadow-sm border border-zinc-100"
+      >
+        <div
+          class="flex flex-row items-center justify-between bg-zinc-900 rounded-t-2xl px-4 py-3 sm:px-8 sm:py-4 gap-3 w-full"
+        >
+          <div class="flex items-center gap-2 sm:gap-3 flex-shrink min-w-0">
+            <div
+              class="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0"
+            >
+              <svg
+                class="h-4 w-4 sm:h-5 sm:w-5 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                />
+              </svg>
+            </div>
+            <div>
+              <p
+                class="text-[8px] sm:text-[10px] text-zinc-400 font-bold capitalize tracking-widest whitespace-nowrap overflow-hidden text-ellipsis max-w-[150px] sm:max-w-none"
+              >
+                Section B · Catalogue Level
+              </p>
+              <h2
+                class="text-[10px] sm:text-sm font-bold text-white leading-tight"
+              >
+                Product Catalogue Config
+              </h2>
+            </div>
+          </div>
+          <!-- Toggle -->
+          <label
+            class="flex items-center gap-1.5 sm:gap-2 cursor-pointer flex-shrink-0 whitespace-nowrap"
+          >
+            <span class="text-[9px] sm:text-xs text-white/70">{{
+              catalogue.is_active ? "Active" : "Inactive"
+            }}</span>
+            <div class="relative">
+              <input
+                type="checkbox"
+                [(ngModel)]="catalogue.is_active"
+                class="sr-only"
+              />
+              <div
+                class="w-7 h-4 sm:w-9 sm:h-5 rounded-full transition-colors"
+                [ngClass]="catalogue.is_active ? 'bg-green-500' : 'bg-white/30'"
+              ></div>
+              <div
+                class="absolute left-0.5 top-0.5 bg-white w-3 h-3 sm:w-4 sm:h-4 rounded-full shadow-sm transition-transform"
+                [ngClass]="
+                  catalogue.is_active
+                    ? 'translate-x-3 sm:translate-x-4'
+                    : 'translate-x-0'
+                "
+              ></div>
+            </div>
+          </label>
+        </div>
+
+        <div class="px-6 py-6 sm:px-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Catalogue Size UMID -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                Size UOM ID
+                <span class="text-violet-400 font-normal text-xs"
+                  >(syncs ↑ product)</span
+                >
+              </label>
+              <app-custom-select
+                [(ngModel)]="catalogue.sizeUomId"
+                (ngModelChange)="onCatSizeUomChange()"
+                [options]="uomOptions"
+              ></app-custom-select>
+            </div>
+
+            <!-- Catalogue Sale UMID -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                Sale UOM ID
+                <span class="text-violet-400 font-normal text-xs"
+                  >(syncs ↑ product)</span
+                >
+              </label>
+              <app-custom-select
+                [(ngModel)]="catalogue.saleUomId"
+                (ngModelChange)="onCatSaleUomChange()"
+                [options]="uomOptions"
+              ></app-custom-select>
+            </div>
+
+            <!-- MOQ always visible -->
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5"
+                >Minimum Order Quantity (MOQ)</label
+              >
+              <input
+                type="number"
+                min="1"
+                [(ngModel)]="catalogue.min_order_qty"
+                class="field-input w-48"
+              />
+              <p class="hint">
+                Customer must order at least this quantity (min 1).
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5"
+                >Base Rate (₹)</label
+              >
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                [(ngModel)]="catalogue.product_base_rate"
+                (ngModelChange)="onCatBaseRateChange()"
+                class="field-input"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5"
+                >GST Tax Rate</label
+              >
+              <app-custom-select
+                [(ngModel)]="catalogue.product_tax_rate"
+                (ngModelChange)="onCatTaxRateChange()"
+                [options]="taxOptions"
+              ></app-custom-select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1.5"
+                >MRP / Sale Price (₹)</label
+              >
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                [(ngModel)]="catalogue.product_mrp"
+                (ngModelChange)="onCatMrpChange()"
+                class="field-input"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No catalogue notice -->
+      <div
+        *ngIf="!catalogue"
+        class="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 flex gap-3"
+      >
+        <lucide-icon
+          [img]="AlertCircleIcon"
+          class="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5"
+        ></lucide-icon>
+        <div>
+          <p class="text-sm font-semibold text-amber-800">No Catalogue Found</p>
+          <p class="text-sm text-amber-700 mt-0.5">
+            Only the base variant type flag can be edited.
+          </p>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════ -->
+      <!-- SECTION C: SIZE VARIANTS                  -->
+      <!-- ══════════════════════════════════════════ -->
+      <div *ngIf="catalogue">
+        <div
+          class="bg-zinc-900 rounded-2xl px-4 py-3 sm:px-8 sm:py-4 mb-4 flex flex-col gap-2 sm:gap-3"
+        >
+          <div class="flex flex-row items-center justify-between gap-3 w-full">
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink min-w-0">
+              <div
+                class="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0"
+              >
+                <svg
+                  class="h-4 w-4 sm:h-5 sm:w-5 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                  />
+                </svg>
+              </div>
+              <div>
+                <p
+                  class="text-[8px] sm:text-[10px] text-zinc-400 font-bold capitalize tracking-widest whitespace-nowrap overflow-hidden text-ellipsis max-w-[150px] sm:max-w-none"
+                >
+                  Section C · Variant Level
+                </p>
+                <h2
+                  class="text-[10px] sm:text-sm font-bold text-white leading-tight flex items-center gap-1.5 sm:gap-2"
+                >
+                  Size Variants Config
+                  <span
+                    *ngIf="hasVariants"
+                    class="px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold bg-orange-500 text-white leading-none"
+                    >{{ variants.length }}</span
+                  >
+                </h2>
+                <p
+                  class="text-[7px] sm:text-[9px] text-zinc-500 leading-tight mt-0.5"
+                >
+                  {{
+                    hasVariants
+                      ? "Each variant has independent pricing and availability."
+                      : "No variants — product sold at a single fixed size."
+                  }}
+                </p>
+              </div>
+            </div>
+            <button
+              (click)="addVariant()"
+              title="Add new size variant"
+              class="flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 bg-orange-500 hover:bg-orange-600 hover:scale-105 active:scale-95 text-white rounded-full shadow-sm transition-all flex-shrink-0"
+            >
+              <lucide-icon
+                [img]="PlusIcon"
+                class="h-3.5 w-3.5 sm:h-5 sm:w-5"
+              ></lucide-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div
+          *ngIf="!hasVariants"
+          class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 sm:px-5 sm:py-4 flex gap-2 sm:gap-3 mb-4 items-start sm:items-center"
+        >
+          <svg
+            class="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0 mt-0 sm:mt-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <p class="text-[10px] sm:text-xs text-blue-700">
+            No size variants. Pricing is controlled by the Catalogue section
+            above. Click <strong>Plus Icon</strong> to create the first one.
+          </p>
+        </div>
+
+        <!-- Variant cards -->
+        <div
+          *ngFor="let variant of variants; let i = index; trackBy: trackByIndex"
+          class="bg-white rounded-2xl shadow-sm border mb-4"
+          [ngClass]="variant.isNew ? 'border-orange-300' : 'border-zinc-200'"
+        >
+          <!-- Card header -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b bg-gray-50/70 rounded-t-2xl"
+            [ngClass]="
+              variant.isNew
+                ? 'border-orange-100 bg-orange-50/40'
+                : 'border-gray-100'
+            "
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="h-8 w-8 rounded-lg text-sm font-bold flex items-center justify-center"
+                [ngClass]="
+                  variant.isNew
+                    ? 'bg-orange-200 text-orange-800'
+                    : 'bg-orange-100 text-orange-700'
+                "
+              >
+                #{{ i + 1 }}
+              </div>
+              <div>
+                <p
+                  class="text-xs text-gray-400 font-semibold capitalize tracking-wide"
+                >
+                  {{ variant.isNew ? "New Variant" : "Size Variant" }}
+                </p>
+                <h4 class="font-bold text-gray-900 text-sm">
+                  {{ variant.baseUOM || "Unlabeled" }}
+                </h4>
+              </div>
+              <span
+                *ngIf="variant.isNew"
+                class="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-bold rounded-full"
+                >NEW</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <!-- Active toggle -->
+              <label class="flex items-center gap-2 cursor-pointer">
+                <span
+                  class="text-xs font-medium"
+                  [ngClass]="
+                    variant.is_active ? 'text-green-700' : 'text-gray-400'
+                  "
+                  >{{ variant.is_active ? "Active" : "Off" }}</span
+                >
+                <div class="relative">
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="variant.is_active"
+                    class="sr-only"
+                  />
+                  <div
+                    class="w-9 h-5 rounded-full transition-colors"
+                    [ngClass]="
+                      variant.is_active ? 'bg-green-500' : 'bg-gray-300'
+                    "
+                  ></div>
+                  <div
+                    class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full shadow-sm transition-transform"
+                    [ngClass]="
+                      variant.is_active ? 'translate-x-4' : 'translate-x-0'
+                    "
+                  ></div>
+                </div>
+              </label>
+              <!-- Remove -->
+              <button
+                (click)="removeVariant(i)"
+                class="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                title="Remove variant"
+              >
+                <lucide-icon [img]="Trash2Icon" class="h-4 w-4"></lucide-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card body -->
+          <div class="p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Base UOM label -->
+              <div class="sm:col-span-2 md:col-span-1">
+                <label class="field-label">Size Label (baseUOM)</label>
+                <input
+                  type="text"
+                  [(ngModel)]="variant.baseUOM"
+                  placeholder="e.g. 1kg"
+                  class="field-input text-sm"
+                />
+              </div>
+
+              <!-- Sale Qty -->
+              <div>
+                <label class="field-label"
+                  >Size Value <span class="text-red-400">*</span></label
+                >
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  [(ngModel)]="variant.saleQty"
+                  placeholder="e.g. 1"
+                  class="field-input text-sm"
+                />
+                <p class="hint">Must be &gt; 0</p>
+              </div>
+
+              <!-- Selling UOM -->
+              <div>
+                <label class="field-label">Selling UOM</label>
+                <input
+                  type="text"
+                  [(ngModel)]="variant.sellingUOM"
+                  placeholder="e.g. Piece"
+                  class="field-input text-sm"
+                />
+              </div>
+
+              <!-- MOQ -->
+              <div>
+                <label class="field-label"
+                  >Minimum Order Quantity
+                  <span class="text-red-400">*</span></label
+                >
+                <input
+                  type="number"
+                  min="1"
+                  [(ngModel)]="variant.min_order_qty"
+                  placeholder="1"
+                  class="field-input text-sm"
+                />
+              </div>
+
+              <!-- Base Price -->
+              <div>
+                <label class="field-label"
+                  >Base Price (₹) <span class="text-red-400">*</span></label
+                >
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  [(ngModel)]="variant.productPrice"
+                  (ngModelChange)="onVariantBaseRateChange(variant)"
+                  class="field-input text-sm"
+                />
+              </div>
+
+              <!-- Tax Rate -->
+              <div>
+                <label class="field-label"
+                  >GST Tax Rate <span class="text-red-400">*</span></label
+                >
+                <app-custom-select
+                  [(ngModel)]="variant.taxRate"
+                  (ngModelChange)="onVariantTaxRateChange(variant)"
+                  [options]="taxOptions"
+                ></app-custom-select>
+              </div>
+
+              <!-- Sale Price -->
+              <div>
+                <label class="field-label"
+                  >Sale Price / MRP (₹)
+                  <span class="text-red-400">*</span></label
+                >
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  [(ngModel)]="variant.salePrice"
+                  (ngModelChange)="onVariantSalePriceChange(variant)"
+                  class="field-input text-sm"
+                />
+                <p class="hint">Must be ≥ base price</p>
+              </div>
+
+              <!-- Size UOM ID -->
+              <div>
+                <label class="field-label">Size UOM ID</label>
+                <app-custom-select
+                  [(ngModel)]="variant.sizeUomId"
+                  [options]="variantUomOptions"
+                ></app-custom-select>
+              </div>
+
+              <!-- Sale UOM ID -->
+              <div>
+                <label class="field-label">Sale UOM ID</label>
+                <app-custom-select
+                  [(ngModel)]="variant.saleUomId"
+                  [options]="variantUomOptions"
+                ></app-custom-select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════ -->
+      <!-- ACTION BUTTONS                             -->
+      <!-- ══════════════════════════════════════════ -->
+      <div
+        class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 border-t border-gray-200 pt-5 pb-8"
+      >
+        <button
+          (click)="cancel()"
+          class="w-full sm:w-auto px-4 py-2 sm:px-5 sm:py-2.5 border border-gray-300 text-gray-600 text-[10px] sm:text-xs font-bold rounded-xl hover:bg-gray-50 transition-colors"
+        >
+          Discard
+        </button>
+        <button
+          (click)="save()"
+          [disabled]="saving || saveSuccess"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 py-2 sm:px-6 sm:py-2.5 bg-orange-600 text-white text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-xl hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_20px_-5px_rgba(249,115,22,0.4)] hover:shadow-[0_15px_30px_-5px_rgba(249,115,22,0.6)] transition-all focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+        >
+          <ng-container *ngIf="saving">
+            <svg
+              class="animate-spin h-4 w-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              ></path>
+            </svg>
+            Saving...
+          </ng-container>
+          <ng-container *ngIf="saveSuccess">
+            <lucide-icon [img]="CheckCircleIcon" class="h-4 w-4"></lucide-icon>
+            Saved!
+          </ng-container>
+          <ng-container *ngIf="!saving && !saveSuccess">
+            <lucide-icon [img]="SaveIcon" class="h-4 w-4"></lucide-icon> Save
+            All Changes
+          </ng-container>
+        </button>
+      </div>
+    </div>
+    <!-- /content -->
+  </div>
+
+  <style>
+    .field-input {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      color: #1f2937;
+      background: #f9fafb;
+      transition: all 150ms;
+    }
+    .field-input:focus {
+      outline: none;
+      background: #fff;
+      box-shadow: 0 0 0 2px #6366f1;
+      border-color: #6366f1;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.375rem;
+    }
+    .hint {
+      margin-top: 0.35rem;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .dot {
+      transition: transform 200ms;
+    }
+  </style>
+</div>
+
+<!-- Image Upload Modal -->
+<div *ngIf="isImageModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
+    <div class="px-6 py-4 border-b border-zinc-100 flex items-center justify-between">
+      <h3 class="text-lg font-bold text-zinc-900 tracking-tight">Upload Product Image</h3>
+      <button 
+        (click)="closeImageModal()"
+        [disabled]="isImageUploading"
+        class="text-zinc-400 hover:text-zinc-900 transition-colors p-1 rounded-md disabled:opacity-50"
+      >
+        <lucide-icon [img]="XIcon" class="h-5 w-5"></lucide-icon>
+      </button>
+    </div>
+
+    <div class="p-6 flex flex-col gap-6">
+      
+      <!-- Preview Card (shown if an image is staged) -->
+      <div *ngIf="tempImageUrl" class="border border-zinc-200 rounded-xl p-4 flex gap-4 bg-white animate-in zoom-in-95 duration-200">
+        <!-- Thumbnail Strategy -->
+        <div class="relative flex-shrink-0 w-32 h-32 border border-zinc-200 rounded-lg overflow-hidden bg-zinc-50 flex items-center justify-center">
+          <img [src]="tempImageUrl" alt="Preview" class="w-full h-full object-contain">
+          <button 
+            type="button" 
+            class="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white p-1 rounded-full shadow-sm transition-transform hover:scale-105 disabled:opacity-50"
+            (click)="discardTempImage()"
+            [disabled]="isImageUploading"
+          >
+            <lucide-icon [img]="XIcon" class="h-4 w-4"></lucide-icon>
+          </button>
+        </div>
+
+        <!-- Title Strategy -->
+        <div class="flex-grow flex flex-col justify-center min-w-0">
+          <p class="text-sm font-bold text-zinc-900 truncate mb-2">{{ tempImageName }}</p>
+        </div>
+      </div>
+
+      <!-- Drag and Drop Upload Area (hidden if preview is ready) -->
+      <div 
+        *ngIf="!tempImageUrl"
+        class="border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-200 relative"
+        [class.border-orange-500]="dragOver"
+        [class.bg-orange-50]="dragOver"
+        [class.border-zinc-200]="!dragOver"
+        [class.bg-zinc-50]="!dragOver"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <div *ngIf="isImageUploading" class="absolute inset-0 bg-white/80 flex flex-col items-center justify-center z-10 rounded-xl backdrop-blur-sm">
+          <lucide-icon [img]="RefreshCwIcon" class="h-8 w-8 text-orange-500 animate-spin mb-3"></lucide-icon>
+          <span class="text-sm font-bold text-zinc-900 animate-pulse">Uploading to S3...</span>
+        </div>
+
+        <lucide-icon [img]="PlusIcon" class="h-10 w-10 text-zinc-400 mb-4" [class.text-orange-500]="dragOver"></lucide-icon>
+        <p class="text-sm font-semibold text-zinc-700 mb-1 text-center">
+          Click to upload or drag and drop
+        </p>
+        <p class="text-xs text-zinc-500 mb-4 text-center">
+          JPG, PNG, or WebP (max 1MB)
+        </p>
+        
+        <input 
+          type="file" 
+          #fileInput 
+          class="hidden" 
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          [disabled]="isImageUploading"
+        >
+        <button 
+          type="button"
+          (click)="fileInput.click()"
+          [disabled]="isImageUploading"
+          class="px-4 py-2 bg-white border border-zinc-200 rounded-lg text-sm font-bold text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 disabled:opacity-50 flex-shrink-0"
+        >
+          Select File
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="imageUploadError" class="mt-2 p-3 bg-red-50 text-red-600 rounded-lg text-xs font-semibold flex items-start gap-2 border border-red-100 animate-in slide-in-from-top-2">
+        <lucide-icon [img]="AlertCircleIcon" class="h-4 w-4 flex-shrink-0 mt-0.5"></lucide-icon>
+        <p>{{ imageUploadError }}</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-end gap-3 mt-2">
+        <button 
+          type="button" 
+          (click)="closeImageModal()"
+          class="px-4 py-2 border border-zinc-200 rounded-lg text-sm font-bold text-zinc-700 hover:bg-zinc-50 transition-colors"
+        >
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          (click)="confirmImageUpload()"
+          [disabled]="!tempImageUrl || isImageUploading"
+          class="px-4 py-2 bg-orange-600 text-white rounded-lg text-sm font-bold shadow-md shadow-orange-500/20 hover:bg-orange-700 hover:shadow-orange-500/40 transition-all disabled:opacity-50 disabled:shadow-none"
+        >
+          Confirm Upload
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<div *ngIf="isDeleteDialogOpen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-200 p-6 flex flex-col items-center text-center">
+    
+    <div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center mb-4">
+      <lucide-icon [img]="Trash2Icon" class="h-6 w-6 text-red-500"></lucide-icon>
+    </div>
+    
+    <h3 class="text-lg font-bold text-zinc-900 mb-2">Delete Image?</h3>
+    <p class="text-sm text-zinc-500 mb-6">
+      Do you want to delete this image? It will be lost forever.
+    </p>
+    
+    <div class="flex w-full gap-3">
+      <button 
+        type="button" 
+        (click)="closeDeleteDialog()"
+        class="flex-1 px-4 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-bold text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900 transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-200"
+      >
+        No, Keep it
+      </button>
+      <button 
+        type="button" 
+        (click)="confirmDeleteImage()"
+        class="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-xl text-sm font-bold shadow-sm shadow-red-500/20 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500/50 transition-all"
+      >
+        Yes, Delete
+      </button>
+    </div>
+  </div>
+</div>

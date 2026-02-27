@@ -1,0 +1,1817 @@
+﻿Connected to foodnetbuyersellerdb successfully.
+Tables in foodnetbuyersellerdb: [
+  { Tables_in_foodnetbuyersellerdb: 'adcampaigndocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'adcampaignproductdocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'adcampaignproducts' },
+  { Tables_in_foodnetbuyersellerdb: 'adcampaigns' },
+  { Tables_in_foodnetbuyersellerdb: 'address_types' },
+  { Tables_in_foodnetbuyersellerdb: 'addresses' },
+  { Tables_in_foodnetbuyersellerdb: 'addressprinters' },
+  { Tables_in_foodnetbuyersellerdb: 'banks' },
+  { Tables_in_foodnetbuyersellerdb: 'businessrules' },
+  { Tables_in_foodnetbuyersellerdb: 'businesstids' },
+  { Tables_in_foodnetbuyersellerdb: 'buyer_seller_association' },
+  { Tables_in_foodnetbuyersellerdb: 'buyer_sellers' },
+  { Tables_in_foodnetbuyersellerdb: 'buyers' },
+  { Tables_in_foodnetbuyersellerdb: 'buyersellers' },
+  { Tables_in_foodnetbuyersellerdb: 'buyeruserdevices' },
+  { Tables_in_foodnetbuyersellerdb: 'campaignproductdocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'campaignproducts' },
+  { Tables_in_foodnetbuyersellerdb: 'campaigns' },
+  { Tables_in_foodnetbuyersellerdb: 'categories' },
+  { Tables_in_foodnetbuyersellerdb: 'categoryattributes' },
+  { Tables_in_foodnetbuyersellerdb: 'categorydocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'categoryfeatures' },
+  { Tables_in_foodnetbuyersellerdb: 'categoryproducts' },
+  { Tables_in_foodnetbuyersellerdb: 'classificationcategories' },
+  { Tables_in_foodnetbuyersellerdb: 'classificationversions' },
+  { Tables_in_foodnetbuyersellerdb: 'comments' },
+  { Tables_in_foodnetbuyersellerdb: 'configs' },
+  { Tables_in_foodnetbuyersellerdb: 'consumerappliedcoupons' },
+  { Tables_in_foodnetbuyersellerdb: 'consumerattributes' },
+  { Tables_in_foodnetbuyersellerdb: 'consumers' },
+  { Tables_in_foodnetbuyersellerdb: 'consumertids' },
+  { Tables_in_foodnetbuyersellerdb: 'coupons' },
+  { Tables_in_foodnetbuyersellerdb: 'dcaddresses' },
+  { Tables_in_foodnetbuyersellerdb: 'dcdocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'deliverychallanitems' },
+  { Tables_in_foodnetbuyersellerdb: 'deliverychallans' },
+  { Tables_in_foodnetbuyersellerdb: 'deliverytimes' },
+  { Tables_in_foodnetbuyersellerdb: 'devicelocations' },
+  { Tables_in_foodnetbuyersellerdb: 'document_generation_templates' },
+  { Tables_in_foodnetbuyersellerdb: 'document_types' },
+  { Tables_in_foodnetbuyersellerdb: 'documentgenerationtemplates' },
+  { Tables_in_foodnetbuyersellerdb: 'documents' },
+  { Tables_in_foodnetbuyersellerdb: 'documenttypes' },
+  { Tables_in_foodnetbuyersellerdb: 'employeeattributes' },
+  { Tables_in_foodnetbuyersellerdb: 'employeelocations' },
+  { Tables_in_foodnetbuyersellerdb: 'employees' },
+  { Tables_in_foodnetbuyersellerdb: 'entitydocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'firm_types' },
+  { Tables_in_foodnetbuyersellerdb: 'firmtypes' },
+  { Tables_in_foodnetbuyersellerdb: 'fssai_infos' },
+  { Tables_in_foodnetbuyersellerdb: 'fssaiinfos' },
+  { Tables_in_foodnetbuyersellerdb: 'generated_xmls' },
+  { Tables_in_foodnetbuyersellerdb: 'grndocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'grnitems' },
+  { Tables_in_foodnetbuyersellerdb: 'grns' },
+  { Tables_in_foodnetbuyersellerdb: 'gst_infos' },
+  { Tables_in_foodnetbuyersellerdb: 'gstinfos' },
+  { Tables_in_foodnetbuyersellerdb: 'gstrates' },
+  { Tables_in_foodnetbuyersellerdb: 'invoiceaddresses' },
+  { Tables_in_foodnetbuyersellerdb: 'invoicedocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'invoiceitems' },
+  { Tables_in_foodnetbuyersellerdb: 'invoices' },
+  { Tables_in_foodnetbuyersellerdb: 'itemindocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'iteminitems' },
+  { Tables_in_foodnetbuyersellerdb: 'itemins' },
+  { Tables_in_foodnetbuyersellerdb: 'location_types' },
+  { Tables_in_foodnetbuyersellerdb: 'locationtypes' },
+  { Tables_in_foodnetbuyersellerdb: 'master_product_mappings' },
+  { Tables_in_foodnetbuyersellerdb: 'messages' },
+  { Tables_in_foodnetbuyersellerdb: 'messsagetranslations' },
+  { Tables_in_foodnetbuyersellerdb: 'orderaddresses' },
+  { Tables_in_foodnetbuyersellerdb: 'orderitems' },
+  { Tables_in_foodnetbuyersellerdb: 'orders' },
+  { Tables_in_foodnetbuyersellerdb: 'ordertags' },
+  { Tables_in_foodnetbuyersellerdb: 'otps' },
+  { Tables_in_foodnetbuyersellerdb: 'parties' },
+  { Tables_in_foodnetbuyersellerdb: 'party_groups' },
+  { Tables_in_foodnetbuyersellerdb: 'party_locations' },
+  { Tables_in_foodnetbuyersellerdb: 'party_types' },
+  { Tables_in_foodnetbuyersellerdb: 'partyattributes' },
+  { Tables_in_foodnetbuyersellerdb: 'partydocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'partygroupemployees' },
+  { Tables_in_foodnetbuyersellerdb: 'partylocationdocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'partylocations' },
+  { Tables_in_foodnetbuyersellerdb: 'partynotifications' },
+  { Tables_in_foodnetbuyersellerdb: 'partyroles' },
+  { Tables_in_foodnetbuyersellerdb: 'payments' },
+  { Tables_in_foodnetbuyersellerdb: 'people' },
+  { Tables_in_foodnetbuyersellerdb: 'permissionroles' },
+  { Tables_in_foodnetbuyersellerdb: 'permissions' },
+  { Tables_in_foodnetbuyersellerdb: 'phone_types' },
+  { Tables_in_foodnetbuyersellerdb: 'phones' },
+  { Tables_in_foodnetbuyersellerdb: 'pincodes' },
+  { Tables_in_foodnetbuyersellerdb: 'processed_sheets' },
+  { Tables_in_foodnetbuyersellerdb: 'prodctlgprods' },
+  { Tables_in_foodnetbuyersellerdb: 'productattributes' },
+  { Tables_in_foodnetbuyersellerdb: 'productcatalogs' },
+  { Tables_in_foodnetbuyersellerdb: 'productdocuments' },
+  { Tables_in_foodnetbuyersellerdb: 'productprices' },
+  { Tables_in_foodnetbuyersellerdb: 'products' },
+  ... 33 more items
+]
+
+Columns for adcampaignproductdocuments: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'document_id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_url',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_usage',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'adcampaignproductId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for adcampaignproducts: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'sequence_number',
+    Type: 'int',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'start_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'through_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'adcampaignId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'categoryId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for buyeruserdevices: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'device_uuid',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'device_token',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for campaignproductdocuments: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'document_id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_url',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_usage',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'campaignproductId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for campaignproducts: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'start_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'through_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sequence_number',
+    Type: 'int',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'coupon_text',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'coupon_code',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'discount_amount_percentage',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'discount_amount',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'promotionalcampaignId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'categoryId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for categoryproducts: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'sequence_number',
+    Type: 'int',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'categoryId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for master_product_mappings: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'foodnet_product_id',
+    Type: 'varchar(50)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tally_product_name',
+    Type: 'varchar(50)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'foodnet_product_name',
+    Type: 'varchar(50)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tally_uom',
+    Type: 'varchar(25)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tally_rate',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'hsn_code',
+    Type: 'varchar(25)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'size',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'unit_name',
+    Type: 'varchar(25)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'unit',
+    Type: 'varchar(10)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'pack_of',
+    Type: 'int',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tax',
+    Type: 'decimal(5,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updated_product_name',
+    Type: 'varchar(50)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: 'system',
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: 'system',
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: 'CURRENT_TIMESTAMP',
+    Extra: 'DEFAULT_GENERATED'
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: 'CURRENT_TIMESTAMP',
+    Extra: 'DEFAULT_GENERATED'
+  }
+]
+
+Columns for productattributes: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'value',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'start_date',
+    Type: 'date',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'thru_date',
+    Type: 'date',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: 'system',
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: 'system',
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for productcatalogs: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'catalog_name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'storeId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for productdocuments: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'document_id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_url',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_usage',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'document_exist',
+    Type: 'tinyint(1)',
+    Null: 'YES',
+    Key: '',
+    Default: '0',
+    Extra: ''
+  }
+]
+
+Columns for productprices: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'base_price',
+    Type: 'decimal(10,2)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tax_rate',
+    Type: 'int',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'mrp',
+    Type: 'decimal(10,2)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'start_date',
+    Type: 'date',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'through_date',
+    Type: 'date',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for products: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'product_code',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'product_name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'hsn_code',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sub_text',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'cost_price',
+    Type: 'decimal(10,2)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'description',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'nutritional_info',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'best_before',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'shelf_life',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'shelf_life_uom',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'variant_type',
+    Type: 'text',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_active',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '1',
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'uomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'saleUomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sizeUomId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'barcode',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'manufacture_name',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_organic',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '0',
+    Extra: ''
+  }
+]
+
+Columns for producttags: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'tag',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for sectionproducts: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'sequence_number',
+    Type: 'int',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'start_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'through_date',
+    Type: 'datetime',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sectionId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'sellerId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'storeId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for tally_products: [
+  {
+    Field: 'id',
+    Type: 'smallint unsigned',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'product_name',
+    Type: 'varchar(50)',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tax',
+    Type: 'decimal(5,4)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'hsn_code',
+    Type: 'varchar(15)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'rate',
+    Type: 'smallint',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'uom',
+    Type: 'varchar(5)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'rsm_number',
+    Type: 'varchar(15)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for user_logins: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'app_name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'username',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'email',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'mobile',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'otp',
+    Type: 'int',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_user_valid',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '0',
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for user_profiles: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'username',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'UNI',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'email',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'mobile',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'password',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'firstname',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'lastname',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'profile_photo',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for userdevices: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'device_uuid',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'device_token',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for variantproducts: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'sub_product_code',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedBy',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'productId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'tenantId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]

@@ -1,0 +1,217 @@
+Columns for user_logins: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'app_name',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'username',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'email',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'mobile',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'otp',
+    Type: 'int',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'is_user_valid',
+    Type: 'tinyint(1)',
+    Null: 'NO',
+    Key: '',
+    Default: '0',
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for user_profiles: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'username',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'UNI',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'email',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'mobile',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'password',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'firstname',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'lastname',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'profile_photo',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  }
+]
+
+Columns for userdevices: [
+  {
+    Field: 'id',
+    Type: 'int',
+    Null: 'NO',
+    Key: 'PRI',
+    Default: null,
+    Extra: 'auto_increment'
+  },
+  {
+    Field: 'device_uuid',
+    Type: 'varchar(255)',
+    Null: 'NO',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'device_token',
+    Type: 'varchar(255)',
+    Null: 'YES',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'createdAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'updatedAt',
+    Type: 'datetime',
+    Null: 'NO',
+    Key: '',
+    Default: null,
+    Extra: ''
+  },
+  {
+    Field: 'partyId',
+    Type: 'int',
+    Null: 'YES',
+    Key: 'MUL',
+    Default: null,
+    Extra: ''
+  }
+]
+

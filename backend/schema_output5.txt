@@ -1,0 +1,53 @@
+{
+  "products": [
+    {
+      "id": 100,
+      "product_name": "Corn Chivda 200Gms",
+      "variant_type": ""
+    },
+    {
+      "id": 624,
+      "product_name": "Corn chivda",
+      "variant_type": "sizevariant"
+    }
+  ],
+  "catalogue": [
+    {
+      "id": 606,
+      "productId": 624,
+      "sizevariants": [
+        {
+          "Id": 1,
+          "baseUOM": "gm",
+          "saleQty": "500",
+          "taxRate": "0.05",
+          "salePrice": "272",
+          "saleUomId": 4,
+          "sizeUomId": 2,
+          "cost_price": "",
+          "sellingUOM": "pk",
+          "productPrice": "259.05",
+          "min_order_qty": "1",
+          "productDisplayName": "Corn chivda"
+        },
+        {
+          "Id": 2,
+          "baseUOM": "gm",
+          "saleQty": "1000",
+          "taxRate": "0.05",
+          "salePrice": "544",
+          "saleUomId": 4,
+          "sizeUomId": 2,
+          "cost_price": "",
+          "sellingUOM": "pk",
+          "productPrice": "518.1",
+          "min_order_qty": "1",
+          "productDisplayName": "Corn chivda"
+        }
+      ],
+      "product_base_rate": "259.05",
+      "sizeUomId": 2,
+      "saleUomId": 4
+    }
+  ]
+}

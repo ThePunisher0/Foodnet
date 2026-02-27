@@ -1,0 +1,3 @@
+--- PRODUCTS TABLE ---
+id, product_code, product_name, hsn_code, sub_text, cost_price, description, nutritional_info, best_before, shelf_life, shelf_life_uom, variant_type, is_active, createdBy, updatedBy, createdAt, updatedAt, tenantId, uomId, saleUomId, sizeUomId, barcode, manufacture_name, is_organic
+
